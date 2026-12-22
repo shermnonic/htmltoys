@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BDays</title>
+  <style>
+    body {
+      text-align: center;
+    }
+    table table td {
+      border: 1px solid black;
+      width: 16px;
+      height: 16px;
+      font-size: 10px;
+      text-align: center;
+    }
+    table table td.rbday {
+      background: black;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+<script>
+function isRoundBirthday(age, base=10) {
+  return (age % base) == 0;
+}
+
+function createTableOfRoundBirthdaysForAge(age) {
+  let table = document.createElement('table');
+  let base = 1;
+  for (let i = 0; i < 4; ++i) {
+    const tr = table.insertRow();
+    for (let j = 0; j < 4; ++j, ++base) {
+      const td = tr.insertCell();
+      if (isRoundBirthday(age, base)) {
+        td.appendChild(document.createTextNode(`${base}`));
+        td.classList.add('rbday');
+      }
+    }
+  }
+  return table;
+}
+
+function createRoundBirthdaysTable(nrows) {
+  let table = document.createElement('table');
+  let age = 1;
+  for(let i=0; i < nrows; ++i) {
+    const tr_header = table.insertRow();
+    const tr = table.insertRow();
+    for(let j=0; j < 10; ++j, ++age) {
+      const th = tr_header.insertCell();
+      th.appendChild(document.createTextNode(`${age}`));
+      const td = tr.insertCell();
+      td.appendChild(createTableOfRoundBirthdaysForAge(age))
+    }
+  }
+  return table;
+}
+
+document.body.appendChild(createRoundBirthdaysTable(9));
+</script>
+</body>
+</html>
